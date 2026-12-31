@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "app.revanced"
-version = "1.0.0"
+version = "1.2.0"
 
 val cliVersion = "6.0.0"
 val cliUrl = "https://github.com/ReVanced/revanced-cli/releases/download/v$cliVersion/revanced-cli-$cliVersion-all.jar"
