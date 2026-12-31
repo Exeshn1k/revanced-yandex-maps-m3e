@@ -8,6 +8,7 @@ ReVanced-патч для `ru.yandex.yandexmaps` **31.1.5 (739740290)** — Mater
 
 - **Material 3 Expressive**: 6 палитр (Яндекс, Изумруд, Фиалка, Янтарь, Океан, Графит), светлая/тёмная тема, palette-qualified ресурсы для всех ролей M3 и токенов приложения.
 - **Экран «Темы и стиль»** отдельным пунктом основных настроек: выбор палитры (круглые 4-квадрантные свотчи), языка (системный / русский / English), лаборатория; fallback-режим при ошибке; переключение применяется сразу.
+- **Material rounded иконки**: 34 векторных 24dp-иконки, извлечённые из встроенного шрифта Material Icons (`*_rounded`): 26 быстрых категорий, 7 нижних вкладок и закладки. `M3Icons.rebrandCategory()` подменяет серверные/локальные иконки `SearchCategory` на palette-tinted Material-иконки, сохраняя id/подпись/поиск/аналитику/клик; фон контейнера — `secondary_container` выбранной палитры.
 - **Новая иконка и splash**: цветок с map-pin, 6 adaptive-icon для палитр; launcher-alias меняет иконку под выбранную палитру; splash рисуется в цветах палитры с пружинной анимацией. Смена палитры не закрывает текущую задачу.
 - **Маршруты**: активная карусель режимов (`RouteTabsView` / `ka41`) — скруглённые плитки 16dp, контрастный невыбранный контейнер, ripple и пружинное сжатие при нажатии.
 - **M3-нажатия** (`M3Motion`): пружинное сжатие/overshoot для кнопок `GeneralButtonView`, плиток маршрутов, свотчей, сегментов, кнопок темы.
@@ -66,9 +67,9 @@ adb install-multiple -r dist\apks\base.apk dist\apks\split_config.arm64_v8a.apk 
 Что внутри:
 
 - `patches/src/main/kotlin/.../M3ExpressivePatch.kt` — ReVanced `bytecodePatch` + `resourcePatch`;
-- `GeneratedPatches.kt` — 40 методов и 2 поля, перенесённые из проверенной M3-сборки;
-- `patches/src/main/resources/extensions/yandexmaps-m3e.rve` — DEX с Java-классами `PaletteRuntime`, `M3SettingsActivity`, `M3SplashActivity`, `M3Motion`, `PaletteCatalog`;
-- `patches/src/main/resources/yandexmaps/m3e_resources.zip` — 647 изменённых/добавленных ресурсов (палитры, иконки, splash, layout-правки, drawable из split);
+- `GeneratedPatches.kt` — 41 метод и 2 поля, перенесённые из проверенной M3-сборки;
+- `patches/src/main/resources/extensions/yandexmaps-m3e.rve` — DEX с Java-классами `PaletteRuntime`, `M3SettingsActivity`, `M3SplashActivity`, `M3Motion`, `M3Icons`, `PaletteCatalog`;
+- `patches/src/main/resources/yandexmaps/m3e_resources.zip` — 682 изменённых/добавленных ресурса (палитры, иконки Material rounded, splash, layout-правки, drawable из split);
 - `patches/src/main/resources/yandexmaps/AndroidManifest.xml` — итоговый манифест (алиасы, splash, localeConfig, удалённые компоненты);
 - `scripts/patch_apkm.py` — автоматизация APKM → ReVanced CLI → подпись → `.apks`.
 
@@ -76,8 +77,8 @@ adb install-multiple -r dist\apks\base.apk dist\apks\split_config.arm64_v8a.apk 
 
 - `./gradlew buildAndroid` — успешно; `.rvp` содержит JVM-классы, `classes.dex` (для Manager), `.rve` и ресурсный оверлей.
 - ReVanced CLI 6.0.0 применяет патч к стоковому `base.apk` 31.1.5: `"M3 Expressive: Яндекс Карты" succeeded`, 27 dex, ресурсный оверлей и манифест применены.
-- Семантическое сравнение результата с проверенной M3-сборкой: все 40 методов совпадают (отличия только в именах меток/регистров и `const-string/jumbo` после round-trip), 2 поля `m3eListener` добавлены, 5 классов расширения присутствуют, ключевые ресурсы и значения цветов совпадают.
-- `scripts/patch_apkm.py` прогнан end-to-end на стоковом APKM 31.1.5; подписанный base + split-конфиги установлены на тестовое устройство (M2102K1G, Android 16): приложение запускается, MapActivity открывается, `VerifyError`/`FATAL EXCEPTION` в logcat нет.
+- Семантическое сравнение результата с проверенной M3-сборкой: все 41 метод совпадают (отличия только в именах меток/регистров и `const-string/jumbo` после round-trip), 2 поля `m3eListener` добавлены, 6 классов расширения присутствуют, ключевые ресурсы и значения цветов совпадают.
+- `scripts/patch_apkm.py` прогнан end-to-end на стоковом APKM 31.1.5; подписанный base + split-конфиги установлены на тестовое устройство (M2102K1G, Android 16): приложение запускается, MapActivity открывается, Material rounded иконки категорий и вкладок отображаются, `VerifyError`/`FATAL EXCEPTION` в logcat нет.
 - Ограничения: патч совместим только с версией 31.1.5; на других версиях адреса методов/ресурсов отличаются. Иконка лаунчера использует alias-переключение (некоторые лаунчеры могут кэшировать иконку). Краш настроек на «другом устройстве» не воспроизведён; в M3-экране есть fallback.
 
 ## Лицензия
